@@ -1,0 +1,146 @@
+{
+  "chainId": 133,
+  "networkName": "HashKey Chain Testnet",
+  "rpcUrl": "https://testnet.hsk.xyz",
+  "explorerUrl": "https://testnet-explorer.hskchain.net",
+  "contractName": "KestrelTradingDesk",
+  "contractAddress": "0xfaf45c5b4239f480c9426a022e5a64e1d73ee749",
+  "deployer": "0x2584f4d5a0f9486dEe857b7F997f20f1A21a7D26",
+  "authorizedAgent": "0x2584f4d5a0f9486dEe857b7F997f20f1A21a7D26",
+  "constructorArgsEncoded": "0x0000000000000000000000002584f4d5a0f9486dee857b7f997f20f1a21a7d26",
+  "compilerVersion": "0.8.39+commit.ce47f2c8.Emscripten.clang",
+  "creationBytecodeSha256": "a53dcfbc65018603302d5d8be03e26ca399a7671e7c2c8fd47cf6c654ffa0ecd",
+  "deployedBytecodeSha256": "3c024157537538edc315e80e5feab46d975193fbb5b22789a13e656cfad5aa47",
+  "onChainCodeSha256": "3c024157537538edc315e80e5feab46d975193fbb5b22789a13e656cfad5aa47",
+  "balanceBeforeHSK": "0.096284292505988534",
+  "balanceAfterHSK": "0.090328638954684993",
+  "totalSpentHSK": "0.005955653551303541",
+  "initialRiskConfig": {
+    "maxSlippageBps": 300,
+    "maxPriceImpactBps": 500,
+    "minConfidenceBps": 7000,
+    "maxDrawdownBps": 1000,
+    "maxTradeShareBps": 2500,
+    "cooldownSeconds": 0,
+    "active": true
+  },
+  "vaultMetricsAfter": {
+    "reserveBaseWei": "2577618244422403",
+    "reserveQuoteE6": "2426",
+    "agentBaseBalanceWei": "272381755577597",
+    "agentQuoteBalanceE6": "74",
+    "spotPriceE6": "941178",
+    "portfolioValueE6": "330",
+    "peakPortfolioValueE6": "330",
+    "cumulativePrice": "19730228",
+    "totalTrades": 3,
+    "circuitBreakerTripped": false
+  },
+  "transactions": [
+    {
+      "label": "deploy:KestrelTradingDesk",
+      "txHash": "0xa279fb75cbe276e629c3ee251d1f2cb958eee98adb9eb8077ba19ff403fb5cf1",
+      "blockNumber": "36457132",
+      "gasUsed": "1957180"
+    },
+    {
+      "label": "setup:depositLiquidity(0.0025 HSK)",
+      "txHash": "0xe718dd4a1904dbcfc72c19c4d9c4248f8c1a4444bcd366260b14f2a2f3be66d7",
+      "blockNumber": "36457134",
+      "gasUsed": "78257"
+    },
+    {
+      "label": "setup:depositTradingCapital(0.001 HSK)",
+      "txHash": "0xbf2b997bb4d43025308125ffb46b8f81b7da972a7288d97c5c967b6183941dc5",
+      "blockNumber": "36457136",
+      "gasUsed": "78902"
+    },
+    {
+      "label": "setup:setRiskConfig",
+      "txHash": "0x32a62d0dec69482612b3356a2c9ab81f3960f11392f800b33a2e9e318488a82c",
+      "blockNumber": "36457138",
+      "gasUsed": "33699"
+    },
+    {
+      "label": "trade:0:MOMENTUM_EMA",
+      "txHash": "0x8fa2b826f5d441e0a6c4113e031d6cd11208751175bcd0a8e78bb04398b7084a",
+      "blockNumber": "36457140",
+      "gasUsed": "314888"
+    },
+    {
+      "label": "trade:1:MEAN_REVERSION_ZSCORE",
+      "txHash": "0x9cfc59ea5e537bfcee529b115ea548df168966a4419deb8e32336fbf492add9b",
+      "blockNumber": "36457142",
+      "gasUsed": "303520"
+    },
+    {
+      "label": "trade:2:ARB_TWAP_SPREAD",
+      "txHash": "0x1937a7c92d624c7b70d7f866cb062885be3a8463bd3881f16690f643960c27f8",
+      "blockNumber": "36457144",
+      "gasUsed": "283514"
+    },
+    {
+      "label": "setup:withdrawCapital(0.00065 HSK)",
+      "txHash": "0x11000d11d8c6c5a2e86e08668015e785e70bc41d53bdd85bf3ffb32747c7af89",
+      "blockNumber": "36457185",
+      "gasUsed": "52591"
+    }
+  ],
+  "liveTrades": [
+    {
+      "tradeId": 0,
+      "strategyLabel": "MOMENTUM_EMA",
+      "strategyId": "0x4d4f4d454e54554d5f454d410000000000000000000000000000000000000000",
+      "signalHash": "0xcb13a9c659065a4813f5782f09bcd73b8022fcbb5d0e0774e718683da80db50a",
+      "buyBase": false,
+      "amountIn": "50000000000000",
+      "amountOut": "48",
+      "executionPriceE6": "960000",
+      "spotPriceAfterE6": "961568",
+      "impactBps": 196,
+      "confidenceBps": 8450,
+      "timestamp": 1796100936,
+      "executor": "0x2584f4d5a0f9486dEe857b7F997f20f1A21a7D26",
+      "txHash": "0x8fa2b826f5d441e0a6c4113e031d6cd11208751175bcd0a8e78bb04398b7084a",
+      "blockNumber": "36457140",
+      "gasUsed": "314888"
+    },
+    {
+      "tradeId": 1,
+      "strategyLabel": "MEAN_REVERSION_ZSCORE",
+      "strategyId": "0x4d45414e5f524556455253494f4e5f5a53434f52450000000000000000000000",
+      "signalHash": "0xbc13ca5e1e4ba8838dc50d72116cc42a455a45efc4e1760a37216f3eb05adbe5",
+      "buyBase": true,
+      "amountIn": "12",
+      "amountOut": "12381755577597",
+      "executionPriceE6": "969167",
+      "spotPriceAfterE6": "970989",
+      "impactBps": 48,
+      "confidenceBps": 7920,
+      "timestamp": 1796100940,
+      "executor": "0x2584f4d5a0f9486dEe857b7F997f20f1A21a7D26",
+      "txHash": "0x9cfc59ea5e537bfcee529b115ea548df168966a4419deb8e32336fbf492add9b",
+      "blockNumber": "36457142",
+      "gasUsed": "303520"
+    },
+    {
+      "tradeId": 2,
+      "strategyLabel": "ARB_TWAP_SPREAD",
+      "strategyId": "0x4152425f545741505f5350524541440000000000000000000000000000000000",
+      "signalHash": "0x90ff8cf2650d5b971c7fe98d9eb18ed68f8ff5110da36b7a58e83a08f0b3b246",
+      "buyBase": false,
+      "amountIn": "40000000000000",
+      "amountOut": "38",
+      "executionPriceE6": "950000",
+      "spotPriceAfterE6": "941178",
+      "impactBps": 155,
+      "confidenceBps": 8810,
+      "timestamp": 1796100944,
+      "executor": "0x2584f4d5a0f9486dEe857b7F997f20f1A21a7D26",
+      "txHash": "0x1937a7c92d624c7b70d7f866cb062885be3a8463bd3881f16690f643960c27f8",
+      "blockNumber": "36457144",
+      "gasUsed": "283514"
+    }
+  ],
+  "verifiedOnBlockscout": true
+}

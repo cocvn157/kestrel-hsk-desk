@@ -1,0 +1,1130 @@
+{
+  "contractName": "KestrelTradingDesk",
+  "compilerVersion": "0.8.39+commit.ce47f2c8.Emscripten.clang",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_authorizedAgent",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "CircuitBreakerTripped",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint16",
+          "name": "got",
+          "type": "uint16"
+        },
+        {
+          "internalType": "uint16",
+          "name": "required",
+          "type": "uint16"
+        }
+      ],
+      "name": "ConfidenceBelowFloor",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "nextAllowedAt",
+          "type": "uint64"
+        }
+      ],
+      "name": "CooldownActive",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "DeskInactive",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InsufficientBalance",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidRiskConfig",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PoolNotInitialized",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "amountIn",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "maxAllowed",
+          "type": "uint256"
+        }
+      ],
+      "name": "PositionCapExceeded",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "impactBps",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint16",
+          "name": "maxImpactBps",
+          "type": "uint16"
+        }
+      ],
+      "name": "PriceImpactTooHigh",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ReentrancyLocked",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "amountOut",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "minAmountOut",
+          "type": "uint256"
+        }
+      ],
+      "name": "SlippageExceeded",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TradeExpired",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TradeNotFound",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TransferFailed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnauthorizedAgent",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnauthorizedOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAddress",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAmount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousAgent",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newAgent",
+          "type": "address"
+        }
+      ],
+      "name": "AuthorizedAgentUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "baseWithdrawnWei",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "remainingAgentBaseWei",
+          "type": "uint256"
+        }
+      ],
+      "name": "CapitalWithdrawn",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newPeakPortfolioValueE6",
+          "type": "uint256"
+        }
+      ],
+      "name": "CircuitBreakerReset",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "tradeId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "portfolioValueE6",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "peakPortfolioValueE6",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "drawdownBps",
+          "type": "uint256"
+        }
+      ],
+      "name": "CircuitBreakerTriggered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "baseAddedWei",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "quoteAddedE6",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "spotPriceE6",
+          "type": "uint256"
+        }
+      ],
+      "name": "LiquidityDeposited",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint16",
+          "name": "maxSlippageBps",
+          "type": "uint16"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint16",
+          "name": "maxPriceImpactBps",
+          "type": "uint16"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint16",
+          "name": "minConfidenceBps",
+          "type": "uint16"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint16",
+          "name": "maxDrawdownBps",
+          "type": "uint16"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint16",
+          "name": "maxTradeShareBps",
+          "type": "uint16"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "cooldownSeconds",
+          "type": "uint32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "active",
+          "type": "bool"
+        }
+      ],
+      "name": "RiskConfigUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "tradeId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "strategyId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "signalHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "buyBase",
+          "type": "bool"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amountIn",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amountOut",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "executionPriceE6",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "spotPriceAfterE6",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "impactBps",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint16",
+          "name": "confidenceBps",
+          "type": "uint16"
+        }
+      ],
+      "name": "TradeExecuted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "baseAddedWei",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "totalAgentBaseWei",
+          "type": "uint256"
+        }
+      ],
+      "name": "TradingCapitalDeposited",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "BASE_UNIT",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "BPS_DENOMINATOR",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "DEFAULT_INITIAL_PRICE_E6",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "FEE_BPS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "agentBaseBalanceWei",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "agentQuoteBalanceE6",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "authorizedAgent",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "circuitBreakerTripped",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "cumulativePrice",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "depositLiquidity",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "depositTradingCapital",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "strategyId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bool",
+          "name": "buyBase",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountIn",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "minAmountOut",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint16",
+          "name": "confidenceBps",
+          "type": "uint16"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "signalHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "deadline",
+          "type": "uint64"
+        }
+      ],
+      "name": "executeAgentTrade",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "tradeId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountOut",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "tradeId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getTrade",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "tradeId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "strategyId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "signalHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bool",
+              "name": "buyBase",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amountIn",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amountOut",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "executionPriceE6",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "spotPriceAfterE6",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "impactBps",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint16",
+              "name": "confidenceBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint64",
+              "name": "timestamp",
+              "type": "uint64"
+            },
+            {
+              "internalType": "address",
+              "name": "executor",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct KestrelTradingDesk.TradeRecord",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getVaultMetrics",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "_reserveBaseWei",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_reserveQuoteE6",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_agentBaseBalanceWei",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_agentQuoteBalanceE6",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_spotPriceE6",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_portfolioValueE6",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_peakPortfolioValueE6",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_cumulativePrice",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_totalTrades",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "_circuitBreakerTripped",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lastTradeTimestamp",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lastUpdateTimestamp",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "peakPortfolioValueE6",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "portfolioValueE6",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "buyBase",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountIn",
+          "type": "uint256"
+        }
+      ],
+      "name": "quoteSwap",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "amountOut",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "impactBps",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "postSpotPriceE6",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "reserveBaseWei",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "reserveQuoteE6",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "resetCircuitBreaker",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "riskConfig",
+      "outputs": [
+        {
+          "internalType": "uint16",
+          "name": "maxSlippageBps",
+          "type": "uint16"
+        },
+        {
+          "internalType": "uint16",
+          "name": "maxPriceImpactBps",
+          "type": "uint16"
+        },
+        {
+          "internalType": "uint16",
+          "name": "minConfidenceBps",
+          "type": "uint16"
+        },
+        {
+          "internalType": "uint16",
+          "name": "maxDrawdownBps",
+          "type": "uint16"
+        },
+        {
+          "internalType": "uint16",
+          "name": "maxTradeShareBps",
+          "type": "uint16"
+        },
+        {
+          "internalType": "uint32",
+          "name": "cooldownSeconds",
+          "type": "uint32"
+        },
+        {
+          "internalType": "bool",
+          "name": "active",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newAgent",
+          "type": "address"
+        }
+      ],
+      "name": "setAuthorizedAgent",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint16",
+              "name": "maxSlippageBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "maxPriceImpactBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "minConfidenceBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "maxDrawdownBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint16",
+              "name": "maxTradeShareBps",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint32",
+              "name": "cooldownSeconds",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bool",
+              "name": "active",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct KestrelTradingDesk.RiskConfig",
+          "name": "newConfig",
+          "type": "tuple"
+        }
+      ],
+      "name": "setRiskConfig",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "spotPriceE6",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalTrades",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "trades",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "tradeId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "strategyId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "signalHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bool",
+          "name": "buyBase",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountIn",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountOut",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "executionPriceE6",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "spotPriceAfterE6",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "impactBps",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint16",
+          "name": "confidenceBps",
+          "type": "uint16"
+        },
+        {
+          "internalType": "uint64",
+          "name": "timestamp",
+          "type": "uint64"
+        },
+        {
+          "internalType": "address",
+          "name": "executor",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address payable",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "baseAmountWei",
+          "type": "uint256"
+        }
+      ],
+      "name": "withdrawCapital",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x60806040526001600c55348015610014575f5ffd5b506040516121a43803806121a483398101604081905261003391610121565b5f80546001600160a01b031916331790556001600160a01b03811615610059578061005b565b335b600180546001600160a01b0319166001600160a01b039290921691821781556040805160e08101825261012c81526101f46020820152611b58818301526103e860608201526109c460808201525f60a0820181905260c090910192909252600a80546001600160781b0319166e010000000009c403e81b5801f4012c179055600780546001600160401b031916426001600160401b0316179055517fca8ff1723691e1701872e9eba1490d7948e5db8f4713ff736e26cd511e2e0719908290a35061014e565b5f60208284031215610131575f5ffd5b81516001600160a01b0381168114610147575f5ffd5b9392505050565b6120498061015b5f395ff3fe6080604052600436106101c5575f3560e01c8063a609e548116100f2578063dc747ca511610092578063e275c99711610062578063e275c997146105e2578063e9d0a672146105f6578063ef9a2c991461060a578063ff6adfa414610620575f5ffd5b8063dc747ca514610586578063de5f8d931461059a578063e1a45218146105ae578063e2098e2b146105c3575f5ffd5b8063b3394797116100cd578063b339479714610540578063bf333f2c14610555578063c0b5931814610569578063ca593c591461057e575f5ffd5b8063a609e54814610504578063a920e36214610519578063b13fa8b814610521575f5ffd5b806340457b43116101685780637c90a6ca116101385780637c90a6ca146103d157806383d4277f1461047b5780638da5cb5b146104af5780639111fccd146104e5575f5ffd5b806340457b431461034c5780634abd3ebe146103865780634e12d6761461039b57806375b3450e146103b0575f5ffd5b806318531d77116101a357806318531d771461024357806319f18dee1461026c5780631e6c598e146102925780632db25e0514610320575f5ffd5b806303916b3b146101c95780630e962f00146101f157806314bcec9f1461020c575b5f5ffd5b3480156101d4575f5ffd5b506101de60055481565b6040519081526020015b60405180910390f35b3480156101fc575f5ffd5b506101de670de0b6b3a764000081565b348015610217575f5ffd5b5060075461022b906001600160401b031681565b6040516001600160401b0390911681526020016101e8565b34801561024e575f5ffd5b5060095461025c9060ff1681565b60405190151581526020016101e8565b348015610277575f5ffd5b5060075461022b90600160401b90046001600160401b031681565b34801561029d575f5ffd5b506102b16102ac366004611b9e565b610680565b604080519c8d5260208d019b909b52998b019890985295151560608a0152608089019490945260a088019290925260c087015260e086015261010085015261ffff166101208401526001600160401b03166101408301526001600160a01b0316610160820152610180016101e8565b34801561032b575f5ffd5b5061033f61033a366004611b9e565b61070c565b6040516101e89190611bb5565b348015610357575f5ffd5b5061036b610366366004611c85565b610804565b604080519384526020840192909252908201526060016101e8565b348015610391575f5ffd5b506101de60035481565b3480156103a6575f5ffd5b506101de60065481565b3480156103bb575f5ffd5b506103cf6103ca366004611caf565b6109af565b005b3480156103dc575f5ffd5b50600a546104309061ffff80821691620100008104821691640100000000820481169166010000000000008104821691600160401b82041690600160501b810463ffffffff1690600160701b900460ff1687565b6040805161ffff98891681529688166020880152948716948601949094529185166060850152909316608083015263ffffffff90921660a082015290151560c082015260e0016101e8565b348015610486575f5ffd5b5061049a610495366004611cd7565b610b8f565b604080519283526020830191909152016101e8565b3480156104ba575f5ffd5b505f546104cd906001600160a01b031681565b6040516001600160a01b0390911681526020016101e8565b3480156104f0575f5ffd5b506103cf6104ff366004611d63565b610cfa565b34801561050f575f5ffd5b506101de60045481565b6103cf610e9f565b34801561052c575f5ffd5b506103cf61053b366004611d7f565b610f8f565b34801561054b575f5ffd5b506101de60085481565b348015610560575f5ffd5b506101de601e81565b348015610574575f5ffd5b506101de60025481565b6103cf611031565b348015610591575f5ffd5b506101de6111b7565b3480156105a5575f5ffd5b506103cf6111ee565b3480156105b9575f5ffd5b506101de61271081565b3480156105ce575f5ffd5b506001546104cd906001600160a01b031681565b3480156105ed575f5ffd5b50600b546101de565b348015610601575f5ffd5b506101de611266565b348015610615575f5ffd5b506101de620f424081565b34801561062b575f5ffd5b5061063461129c565b604080519a8b5260208b0199909952978901969096526060880194909452608087019290925260a086015260c085015260e08401526101008301521515610120820152610140016101e8565b600b818154811061068f575f80fd5b5f9182526020909120600a909102018054600182015460028301546003840154600485015460058601546006870154600788015460088901546009909901549799509597949660ff90941695929491939092919061ffff8116906201000081046001600160401b031690600160501b90046001600160a01b03168c565b610714611b31565b600b548210610736576040516318c2eb8160e21b815260040160405180910390fd5b600b828154811061074957610749611d9a565b5f9182526020918290206040805161018081018252600a90930290910180548352600181015493830193909352600283015490820152600382015460ff161515606082015260048201546080820152600582015460a0820152600682015460c0820152600782015460e0820152600882015461010082015260099091015461ffff81166101208301526001600160401b03620100008204166101408301526001600160a01b03600160501b9091041661016082015292915050565b5f80808315806108145750600254155b8061081f5750600354155b15610839575f5f61082e6111b7565b9250925092506109a8565b5f610847601e612710611dc2565b6108519086611ddb565b90508515610908578061271060035461086a9190611ddb565b6108749190611df2565b6002546108819083611ddb565b61088b9190611e05565b93508460035461089b9190611df2565b6108a761271087611ddb565b6108b19190611e05565b92505f856003546108c29190611df2565b90505f856002546108d39190611dc2565b90505f81116108e2575f6108ff565b806108f5670de0b6b3a764000084611ddb565b6108ff9190611e05565b935050506109a6565b806127106002546109199190611ddb565b6109239190611df2565b6003546109309083611ddb565b61093a9190611e05565b93508460025461094a9190611df2565b61095661271087611ddb565b6109609190611e05565b92505f856002546109719190611df2565b90505f856003546109829190611dc2565b905081610997670de0b6b3a764000083611ddb565b6109a19190611e05565b935050505b505b9250925092565b5f546001600160a01b031633146109d95760405163de271cf560e01b815260040160405180910390fd5b6127106109e96020830183611e24565b61ffff161180610a0d5750612710610a076040830160208401611e24565b61ffff16115b80610a2c5750612710610a266060830160408401611e24565b61ffff16115b80610a4b5750612710610a456080830160608401611e24565b61ffff16115b80610a675750610a6160a0820160808301611e24565b61ffff16155b80610a865750612710610a8060a0830160808401611e24565b61ffff16115b15610aa457604051631e954cbd60e01b815260040160405180910390fd5b80600a610ab18282611e74565b507f5d75d2db4b44fd67c2bedcf1e85cc92b5d424fe71e991dab61cf6fd00b5a9aae9050610ae26020830183611e24565b610af26040840160208501611e24565b610b026060850160408601611e24565b610b126080860160608701611e24565b610b2260a0870160808801611e24565b610b3260c0880160a08901611f9f565b610b4260e0890160c08a01611fba565b6040805161ffff988916815296881660208801529487168686015292861660608601529416608084015263ffffffff90931660a083015291151560c082015290519081900360e00190a150565b5f5f600c54600114610bb4576040516354fbfdfd60e01b815260040160405180910390fd5b6002600c55610bc5888887866112fd565b610bcd611561565b5f5f610bd98a8a610804565b600a54929550909350915062010000900461ffff16821115610c2957600a5460405163c929afb760e01b8152600481018490526201000090910461ffff1660248201526044015b60405180910390fd5b610c358a8a858b61160d565b610c3d611b31565b600b548152602081018c9052604081018790528a15156060820152608081018a905260a08101849052610c718b8b866116cb565b60c082015260e08101829052610100810183905261ffff8816610120820152426001600160401b0316610140820181905233610160830152600780546fffffffffffffffff00000000000000001916600160401b90920291909117905580519450610cdb816117ce565b610ce485611a74565b50506001600c5550909890975095505050505050565b5f546001600160a01b03163314610d245760405163de271cf560e01b815260040160405180910390fd5b600c54600114610d47576040516354fbfdfd60e01b815260040160405180910390fd5b6002600c556001600160a01b038216610d735760405163d92e233d60e01b815260040160405180910390fd5b805f03610d9357604051631f2a200560e01b815260040160405180910390fd5b600454811115610db657604051631e9acf1760e31b815260040160405180910390fd5b8060045f828254610dc79190611dc2565b90915550610dd59050611266565b6008556040515f906001600160a01b0384169083908381818185875af1925050503d805f8114610e20576040519150601f19603f3d011682016040523d82523d5f602084013e610e25565b606091505b5050905080610e47576040516312171d8360e31b815260040160405180910390fd5b826001600160a01b03167f916a39c9059ae06ba16e3a7780c58dc0199a13a37df824079ce5a924797a3dc983600454604051610e8d929190918252602082015260400190565b60405180910390a250506001600c5550565b5f546001600160a01b03163314610ec95760405163de271cf560e01b815260040160405180910390fd5b600c54600114610eec576040516354fbfdfd60e01b815260040160405180910390fd5b6002600c55345f03610f1157604051631f2a200560e01b815260040160405180910390fd5b3460045f828254610f229190611df2565b909155505f9050610f31611266565b9050600854811115610f435760088190555b60045460405133917f757d743193051200ced1a18f6192d3af6afef6d7819cc461510415e1cbbb213d91610f7f91348252602082015260400190565b60405180910390a2506001600c55565b5f546001600160a01b03163314610fb95760405163de271cf560e01b815260040160405180910390fd5b6001600160a01b038116610fe05760405163d92e233d60e01b815260040160405180910390fd5b600180546001600160a01b038381166001600160a01b0319831681179093556040519116919082907fca8ff1723691e1701872e9eba1490d7948e5db8f4713ff736e26cd511e2e0719905f90a35050565b5f546001600160a01b0316331461105b5760405163de271cf560e01b815260040160405180910390fd5b600c5460011461107e576040516354fbfdfd60e01b815260040160405180910390fd5b6002600c55345f036110a357604051631f2a200560e01b815260040160405180910390fd5b6110ab611561565b5f6002545f0361110557670de0b6b3a76400006110cb620f424034611ddb565b6110d59190611e05565b9050805f036110f757604051631f2a200560e01b815260040160405180910390fd5b346002556003819055611170565b6002546003546111159034611ddb565b61111f9190611e05565b9050805f0361114157604051631f2a200560e01b815260040160405180910390fd5b3460025f8282546111529190611df2565b925050819055508060035f82825461116a9190611df2565b90915550505b337fa74b54c06133e997406e0369608fb6a8fd1d17957751a6d2a6390ddff1938769348361119c6111b7565b60408051938452602084019290925290820152606001610f7f565b5f6002545f036111c657505f90565b600254670de0b6b3a76400006003546111df9190611ddb565b6111e99190611e05565b905090565b5f546001600160a01b031633146112185760405163de271cf560e01b815260040160405180910390fd5b6009805460ff1916905561122a611266565b600881905560405190815233907fdf2c80869f8349ad696d44d9b3bd9e12796ede774eccaeefcf974f9629d223fa9060200160405180910390a2565b5f600554670de0b6b3a764000061127b6111b7565b6004546112889190611ddb565b6112929190611e05565b6111e99190611df2565b5f5f5f5f5f5f5f5f5f5f6002546003546004546005546112ba6111b7565b6112c2611266565b600854600654600b8054905060095f9054906101000a900460ff16995099509950995099509950995099509950995090919293949596979899565b6001546001600160a01b0316331480159061132257505f546001600160a01b03163314155b1561133f57604051624b0ebd60e41b815260040160405180910390fd5b60095460ff16156113635760405163f40982ef60e01b815260040160405180910390fd5b600a54600160701b900460ff1661138d57604051633986cf4160e21b815260040160405180910390fd5b600254158061139c5750600354155b156113ba5760405163486aa30760e01b815260040160405180910390fd5b806001600160401b03164211156113e4576040516378ef33c160e01b815260040160405180910390fd5b825f0361140457604051631f2a200560e01b815260040160405180910390fd5b600a5461ffff6401000000009091048116908316101561145257600a5460405163b069b0ab60e01b815261ffff80851660048301526401000000009092049091166024820152604401610c20565b600a54600160501b900463ffffffff16158015906114815750600754600160401b90046001600160401b031615155b156114ef57600a546007545f916114b691600160501b90910463ffffffff1690600160401b90046001600160401b0316611fd5565b9050806001600160401b03164210156114ed576040516315f3b7ab60e01b81526001600160401b0382166004820152602401610c20565b505b5f846114fd57600454611501565b6005545b600a549091505f906127109061152290600160401b900461ffff1684611ddb565b61152c9190611e05565b90508085111561155957604051630d11268f60e11b81526004810186905260248101829052604401610c20565b505050505050565b60075442906001600160401b03161580159061158b57506007546001600160401b03908116908216115b801561159857505f600254115b156115ea576007545f906115b5906001600160401b031683611ff4565b6001600160401b03169050806115c96111b7565b6115d39190611ddb565b60065f8282546115e39190611df2565b9091555050505b6007805467ffffffffffffffff19166001600160401b0392909216919091179055565b5f84611632576002546003546116239086611ddb565b61162d9190611e05565b61164c565b6003546002546116429086611ddb565b61164c9190611e05565b600a549091505f90612710906116669061ffff1682611dc2565b6116709084611ddb565b61167a9190611e05565b90505f81841161168a578161168c565b835b905084158061169a57508085105b156116c2576040516371c4efed60e01b81526004810186905260248101829052604401610c20565b50505050505050565b5f8315611755578260035f8282546116e39190611df2565b925050819055508160025f8282546116fb9190611dc2565b925050819055508260055f8282546117139190611dc2565b925050819055508160045f82825461172b9190611df2565b90915550829050611744670de0b6b3a764000085611ddb565b61174e9190611e05565b90506117c7565b8260025f8282546117669190611df2565b925050819055508160035f82825461177e9190611dc2565b925050819055508260045f8282546117969190611dc2565b925050819055508160055f8282546117ae9190611df2565b90915550839050611744670de0b6b3a764000084611ddb565b9392505050565b600b80546001810182555f919091528151600a9091027f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01db9810182905560208301517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dba82018190556040808501517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dbb840181905560608601517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dbc8501805482151560ff1990911617905560808701517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dbd860181905560a08801517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dbe870181905560c08901517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dbf880181905560e08a01517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dc089018190556101008b01517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dc18a018190556101208c01517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dc2909a0180546101408e01516101608f01516001600160a01b0316600160501b027fffff0000000000000000000000000000000000000000ffffffffffffffffffff6001600160401b03909216620100000269ffffffffffffffffffff1990931661ffff8f161792909217161790559651959997987ff7e7834d18f962930908a4e97795bfef841bedc3f58aff097680d21cbe6b46ec97611a69979091909615158752602087019590955260408601939093526060850191909152608084015260a083015261ffff1660c082015260e00190565b60405180910390a450565b5f611a7d611266565b9050600854811115611a8f5760085550565b60085415611b2d576008545f90612710611aa98483611dc2565b611ab39190611ddb565b611abd9190611e05565b600a549091506601000000000000900461ffff168110611b2b576009805460ff19166001179055600854604080518481526020810192909252810182905283907f666c591e952a2a959442667b42f969d270acb593ac1d3f2c0b11bda6f63fa97b9060600160405180910390a25b505b5050565b6040518061018001604052805f81526020015f81526020015f81526020015f151581526020015f81526020015f81526020015f81526020015f81526020015f81526020015f61ffff1681526020015f6001600160401b031681526020015f6001600160a01b031681525090565b5f60208284031215611bae575f5ffd5b5035919050565b5f610180820190508251825260208301516020830152604083015160408301526060830151611be8606084018215159052565b506080830151608083015260a083015160a083015260c083015160c083015260e083015160e0830152610100830151610100830152610120830151611c3461012084018261ffff169052565b50610140830151611c516101408401826001600160401b03169052565b50610160830151611c6e6101608401826001600160a01b03169052565b5092915050565b8015158114611c82575f5ffd5b50565b5f5f60408385031215611c96575f5ffd5b8235611ca181611c75565b946020939093013593505050565b5f60e0828403128015611cc0575f5ffd5b509092915050565b61ffff81168114611c82575f5ffd5b5f5f5f5f5f5f5f60e0888a031215611ced575f5ffd5b873596506020880135611cff81611c75565b955060408801359450606088013593506080880135611d1d81611cc8565b925060a0880135915060c08801356001600160401b0381168114611d3f575f5ffd5b8091505092959891949750929550565b6001600160a01b0381168114611c82575f5ffd5b5f5f60408385031215611d74575f5ffd5b8235611ca181611d4f565b5f60208284031215611d8f575f5ffd5b81356117c781611d4f565b634e487b7160e01b5f52603260045260245ffd5b634e487b7160e01b5f52601160045260245ffd5b81810381811115611dd557611dd5611dae565b92915050565b8082028115828204841417611dd557611dd5611dae565b80820180821115611dd557611dd5611dae565b5f82611e1f57634e487b7160e01b5f52601260045260245ffd5b500490565b5f60208284031215611e34575f5ffd5b81356117c781611cc8565b5f8135611dd581611cc8565b63ffffffff81168114611c82575f5ffd5b5f8135611dd581611e4b565b5f8135611dd581611c75565b8135611e7f81611cc8565b81546020840135611e8f81611cc8565b63ffff00008160101b1661ffff841663ffffffff198416171784555050505f6040830135611ebc81611cc8565b825465ffff00000000191660209190911b65ffff000000001617825550611f0a611ee860608401611e3f565b825467ffff000000000000191660309190911b67ffff00000000000016178255565b611f3f611f1960808401611e3f565b825469ffff0000000000000000191660409190911b69ffff000000000000000016178255565b611f72611f4e60a08401611e5c565b82805463ffffffff60501b191660509290921b63ffffffff60501b16919091179055565b611b2d611f8160c08401611e68565b82805460ff60701b191691151560701b60ff60701b16919091179055565b5f60208284031215611faf575f5ffd5b81356117c781611e4b565b5f60208284031215611fca575f5ffd5b81356117c781611c75565b6001600160401b038181168382160190811115611dd557611dd5611dae565b6001600160401b038281168282160390811115611dd557611dd5611dae56fea26469706673582212206a2c068a97bc18c37484d8b8e805325f10c82fbbab27f9b6f4616559c0b6936e64736f6c63430008270033",
+  "deployedBytecode": "0x6080604052600436106101c5575f3560e01c8063a609e548116100f2578063dc747ca511610092578063e275c99711610062578063e275c997146105e2578063e9d0a672146105f6578063ef9a2c991461060a578063ff6adfa414610620575f5ffd5b8063dc747ca514610586578063de5f8d931461059a578063e1a45218146105ae578063e2098e2b146105c3575f5ffd5b8063b3394797116100cd578063b339479714610540578063bf333f2c14610555578063c0b5931814610569578063ca593c591461057e575f5ffd5b8063a609e54814610504578063a920e36214610519578063b13fa8b814610521575f5ffd5b806340457b43116101685780637c90a6ca116101385780637c90a6ca146103d157806383d4277f1461047b5780638da5cb5b146104af5780639111fccd146104e5575f5ffd5b806340457b431461034c5780634abd3ebe146103865780634e12d6761461039b57806375b3450e146103b0575f5ffd5b806318531d77116101a357806318531d771461024357806319f18dee1461026c5780631e6c598e146102925780632db25e0514610320575f5ffd5b806303916b3b146101c95780630e962f00146101f157806314bcec9f1461020c575b5f5ffd5b3480156101d4575f5ffd5b506101de60055481565b6040519081526020015b60405180910390f35b3480156101fc575f5ffd5b506101de670de0b6b3a764000081565b348015610217575f5ffd5b5060075461022b906001600160401b031681565b6040516001600160401b0390911681526020016101e8565b34801561024e575f5ffd5b5060095461025c9060ff1681565b60405190151581526020016101e8565b348015610277575f5ffd5b5060075461022b90600160401b90046001600160401b031681565b34801561029d575f5ffd5b506102b16102ac366004611b9e565b610680565b604080519c8d5260208d019b909b52998b019890985295151560608a0152608089019490945260a088019290925260c087015260e086015261010085015261ffff166101208401526001600160401b03166101408301526001600160a01b0316610160820152610180016101e8565b34801561032b575f5ffd5b5061033f61033a366004611b9e565b61070c565b6040516101e89190611bb5565b348015610357575f5ffd5b5061036b610366366004611c85565b610804565b604080519384526020840192909252908201526060016101e8565b348015610391575f5ffd5b506101de60035481565b3480156103a6575f5ffd5b506101de60065481565b3480156103bb575f5ffd5b506103cf6103ca366004611caf565b6109af565b005b3480156103dc575f5ffd5b50600a546104309061ffff80821691620100008104821691640100000000820481169166010000000000008104821691600160401b82041690600160501b810463ffffffff1690600160701b900460ff1687565b6040805161ffff98891681529688166020880152948716948601949094529185166060850152909316608083015263ffffffff90921660a082015290151560c082015260e0016101e8565b348015610486575f5ffd5b5061049a610495366004611cd7565b610b8f565b604080519283526020830191909152016101e8565b3480156104ba575f5ffd5b505f546104cd906001600160a01b031681565b6040516001600160a01b0390911681526020016101e8565b3480156104f0575f5ffd5b506103cf6104ff366004611d63565b610cfa565b34801561050f575f5ffd5b506101de60045481565b6103cf610e9f565b34801561052c575f5ffd5b506103cf61053b366004611d7f565b610f8f565b34801561054b575f5ffd5b506101de60085481565b348015610560575f5ffd5b506101de601e81565b348015610574575f5ffd5b506101de60025481565b6103cf611031565b348015610591575f5ffd5b506101de6111b7565b3480156105a5575f5ffd5b506103cf6111ee565b3480156105b9575f5ffd5b506101de61271081565b3480156105ce575f5ffd5b506001546104cd906001600160a01b031681565b3480156105ed575f5ffd5b50600b546101de565b348015610601575f5ffd5b506101de611266565b348015610615575f5ffd5b506101de620f424081565b34801561062b575f5ffd5b5061063461129c565b604080519a8b5260208b0199909952978901969096526060880194909452608087019290925260a086015260c085015260e08401526101008301521515610120820152610140016101e8565b600b818154811061068f575f80fd5b5f9182526020909120600a909102018054600182015460028301546003840154600485015460058601546006870154600788015460088901546009909901549799509597949660ff90941695929491939092919061ffff8116906201000081046001600160401b031690600160501b90046001600160a01b03168c565b610714611b31565b600b548210610736576040516318c2eb8160e21b815260040160405180910390fd5b600b828154811061074957610749611d9a565b5f9182526020918290206040805161018081018252600a90930290910180548352600181015493830193909352600283015490820152600382015460ff161515606082015260048201546080820152600582015460a0820152600682015460c0820152600782015460e0820152600882015461010082015260099091015461ffff81166101208301526001600160401b03620100008204166101408301526001600160a01b03600160501b9091041661016082015292915050565b5f80808315806108145750600254155b8061081f5750600354155b15610839575f5f61082e6111b7565b9250925092506109a8565b5f610847601e612710611dc2565b6108519086611ddb565b90508515610908578061271060035461086a9190611ddb565b6108749190611df2565b6002546108819083611ddb565b61088b9190611e05565b93508460035461089b9190611df2565b6108a761271087611ddb565b6108b19190611e05565b92505f856003546108c29190611df2565b90505f856002546108d39190611dc2565b90505f81116108e2575f6108ff565b806108f5670de0b6b3a764000084611ddb565b6108ff9190611e05565b935050506109a6565b806127106002546109199190611ddb565b6109239190611df2565b6003546109309083611ddb565b61093a9190611e05565b93508460025461094a9190611df2565b61095661271087611ddb565b6109609190611e05565b92505f856002546109719190611df2565b90505f856003546109829190611dc2565b905081610997670de0b6b3a764000083611ddb565b6109a19190611e05565b935050505b505b9250925092565b5f546001600160a01b031633146109d95760405163de271cf560e01b815260040160405180910390fd5b6127106109e96020830183611e24565b61ffff161180610a0d5750612710610a076040830160208401611e24565b61ffff16115b80610a2c5750612710610a266060830160408401611e24565b61ffff16115b80610a4b5750612710610a456080830160608401611e24565b61ffff16115b80610a675750610a6160a0820160808301611e24565b61ffff16155b80610a865750612710610a8060a0830160808401611e24565b61ffff16115b15610aa457604051631e954cbd60e01b815260040160405180910390fd5b80600a610ab18282611e74565b507f5d75d2db4b44fd67c2bedcf1e85cc92b5d424fe71e991dab61cf6fd00b5a9aae9050610ae26020830183611e24565b610af26040840160208501611e24565b610b026060850160408601611e24565b610b126080860160608701611e24565b610b2260a0870160808801611e24565b610b3260c0880160a08901611f9f565b610b4260e0890160c08a01611fba565b6040805161ffff988916815296881660208801529487168686015292861660608601529416608084015263ffffffff90931660a083015291151560c082015290519081900360e00190a150565b5f5f600c54600114610bb4576040516354fbfdfd60e01b815260040160405180910390fd5b6002600c55610bc5888887866112fd565b610bcd611561565b5f5f610bd98a8a610804565b600a54929550909350915062010000900461ffff16821115610c2957600a5460405163c929afb760e01b8152600481018490526201000090910461ffff1660248201526044015b60405180910390fd5b610c358a8a858b61160d565b610c3d611b31565b600b548152602081018c9052604081018790528a15156060820152608081018a905260a08101849052610c718b8b866116cb565b60c082015260e08101829052610100810183905261ffff8816610120820152426001600160401b0316610140820181905233610160830152600780546fffffffffffffffff00000000000000001916600160401b90920291909117905580519450610cdb816117ce565b610ce485611a74565b50506001600c5550909890975095505050505050565b5f546001600160a01b03163314610d245760405163de271cf560e01b815260040160405180910390fd5b600c54600114610d47576040516354fbfdfd60e01b815260040160405180910390fd5b6002600c556001600160a01b038216610d735760405163d92e233d60e01b815260040160405180910390fd5b805f03610d9357604051631f2a200560e01b815260040160405180910390fd5b600454811115610db657604051631e9acf1760e31b815260040160405180910390fd5b8060045f828254610dc79190611dc2565b90915550610dd59050611266565b6008556040515f906001600160a01b0384169083908381818185875af1925050503d805f8114610e20576040519150601f19603f3d011682016040523d82523d5f602084013e610e25565b606091505b5050905080610e47576040516312171d8360e31b815260040160405180910390fd5b826001600160a01b03167f916a39c9059ae06ba16e3a7780c58dc0199a13a37df824079ce5a924797a3dc983600454604051610e8d929190918252602082015260400190565b60405180910390a250506001600c5550565b5f546001600160a01b03163314610ec95760405163de271cf560e01b815260040160405180910390fd5b600c54600114610eec576040516354fbfdfd60e01b815260040160405180910390fd5b6002600c55345f03610f1157604051631f2a200560e01b815260040160405180910390fd5b3460045f828254610f229190611df2565b909155505f9050610f31611266565b9050600854811115610f435760088190555b60045460405133917f757d743193051200ced1a18f6192d3af6afef6d7819cc461510415e1cbbb213d91610f7f91348252602082015260400190565b60405180910390a2506001600c55565b5f546001600160a01b03163314610fb95760405163de271cf560e01b815260040160405180910390fd5b6001600160a01b038116610fe05760405163d92e233d60e01b815260040160405180910390fd5b600180546001600160a01b038381166001600160a01b0319831681179093556040519116919082907fca8ff1723691e1701872e9eba1490d7948e5db8f4713ff736e26cd511e2e0719905f90a35050565b5f546001600160a01b0316331461105b5760405163de271cf560e01b815260040160405180910390fd5b600c5460011461107e576040516354fbfdfd60e01b815260040160405180910390fd5b6002600c55345f036110a357604051631f2a200560e01b815260040160405180910390fd5b6110ab611561565b5f6002545f0361110557670de0b6b3a76400006110cb620f424034611ddb565b6110d59190611e05565b9050805f036110f757604051631f2a200560e01b815260040160405180910390fd5b346002556003819055611170565b6002546003546111159034611ddb565b61111f9190611e05565b9050805f0361114157604051631f2a200560e01b815260040160405180910390fd5b3460025f8282546111529190611df2565b925050819055508060035f82825461116a9190611df2565b90915550505b337fa74b54c06133e997406e0369608fb6a8fd1d17957751a6d2a6390ddff1938769348361119c6111b7565b60408051938452602084019290925290820152606001610f7f565b5f6002545f036111c657505f90565b600254670de0b6b3a76400006003546111df9190611ddb565b6111e99190611e05565b905090565b5f546001600160a01b031633146112185760405163de271cf560e01b815260040160405180910390fd5b6009805460ff1916905561122a611266565b600881905560405190815233907fdf2c80869f8349ad696d44d9b3bd9e12796ede774eccaeefcf974f9629d223fa9060200160405180910390a2565b5f600554670de0b6b3a764000061127b6111b7565b6004546112889190611ddb565b6112929190611e05565b6111e99190611df2565b5f5f5f5f5f5f5f5f5f5f6002546003546004546005546112ba6111b7565b6112c2611266565b600854600654600b8054905060095f9054906101000a900460ff16995099509950995099509950995099509950995090919293949596979899565b6001546001600160a01b0316331480159061132257505f546001600160a01b03163314155b1561133f57604051624b0ebd60e41b815260040160405180910390fd5b60095460ff16156113635760405163f40982ef60e01b815260040160405180910390fd5b600a54600160701b900460ff1661138d57604051633986cf4160e21b815260040160405180910390fd5b600254158061139c5750600354155b156113ba5760405163486aa30760e01b815260040160405180910390fd5b806001600160401b03164211156113e4576040516378ef33c160e01b815260040160405180910390fd5b825f0361140457604051631f2a200560e01b815260040160405180910390fd5b600a5461ffff6401000000009091048116908316101561145257600a5460405163b069b0ab60e01b815261ffff80851660048301526401000000009092049091166024820152604401610c20565b600a54600160501b900463ffffffff16158015906114815750600754600160401b90046001600160401b031615155b156114ef57600a546007545f916114b691600160501b90910463ffffffff1690600160401b90046001600160401b0316611fd5565b9050806001600160401b03164210156114ed576040516315f3b7ab60e01b81526001600160401b0382166004820152602401610c20565b505b5f846114fd57600454611501565b6005545b600a549091505f906127109061152290600160401b900461ffff1684611ddb565b61152c9190611e05565b90508085111561155957604051630d11268f60e11b81526004810186905260248101829052604401610c20565b505050505050565b60075442906001600160401b03161580159061158b57506007546001600160401b03908116908216115b801561159857505f600254115b156115ea576007545f906115b5906001600160401b031683611ff4565b6001600160401b03169050806115c96111b7565b6115d39190611ddb565b60065f8282546115e39190611df2565b9091555050505b6007805467ffffffffffffffff19166001600160401b0392909216919091179055565b5f84611632576002546003546116239086611ddb565b61162d9190611e05565b61164c565b6003546002546116429086611ddb565b61164c9190611e05565b600a549091505f90612710906116669061ffff1682611dc2565b6116709084611ddb565b61167a9190611e05565b90505f81841161168a578161168c565b835b905084158061169a57508085105b156116c2576040516371c4efed60e01b81526004810186905260248101829052604401610c20565b50505050505050565b5f8315611755578260035f8282546116e39190611df2565b925050819055508160025f8282546116fb9190611dc2565b925050819055508260055f8282546117139190611dc2565b925050819055508160045f82825461172b9190611df2565b90915550829050611744670de0b6b3a764000085611ddb565b61174e9190611e05565b90506117c7565b8260025f8282546117669190611df2565b925050819055508160035f82825461177e9190611dc2565b925050819055508260045f8282546117969190611dc2565b925050819055508160055f8282546117ae9190611df2565b90915550839050611744670de0b6b3a764000084611ddb565b9392505050565b600b80546001810182555f919091528151600a9091027f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01db9810182905560208301517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dba82018190556040808501517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dbb840181905560608601517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dbc8501805482151560ff1990911617905560808701517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dbd860181905560a08801517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dbe870181905560c08901517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dbf880181905560e08a01517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dc089018190556101008b01517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dc18a018190556101208c01517f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01dc2909a0180546101408e01516101608f01516001600160a01b0316600160501b027fffff0000000000000000000000000000000000000000ffffffffffffffffffff6001600160401b03909216620100000269ffffffffffffffffffff1990931661ffff8f161792909217161790559651959997987ff7e7834d18f962930908a4e97795bfef841bedc3f58aff097680d21cbe6b46ec97611a69979091909615158752602087019590955260408601939093526060850191909152608084015260a083015261ffff1660c082015260e00190565b60405180910390a450565b5f611a7d611266565b9050600854811115611a8f5760085550565b60085415611b2d576008545f90612710611aa98483611dc2565b611ab39190611ddb565b611abd9190611e05565b600a549091506601000000000000900461ffff168110611b2b576009805460ff19166001179055600854604080518481526020810192909252810182905283907f666c591e952a2a959442667b42f969d270acb593ac1d3f2c0b11bda6f63fa97b9060600160405180910390a25b505b5050565b6040518061018001604052805f81526020015f81526020015f81526020015f151581526020015f81526020015f81526020015f81526020015f81526020015f81526020015f61ffff1681526020015f6001600160401b031681526020015f6001600160a01b031681525090565b5f60208284031215611bae575f5ffd5b5035919050565b5f610180820190508251825260208301516020830152604083015160408301526060830151611be8606084018215159052565b506080830151608083015260a083015160a083015260c083015160c083015260e083015160e0830152610100830151610100830152610120830151611c3461012084018261ffff169052565b50610140830151611c516101408401826001600160401b03169052565b50610160830151611c6e6101608401826001600160a01b03169052565b5092915050565b8015158114611c82575f5ffd5b50565b5f5f60408385031215611c96575f5ffd5b8235611ca181611c75565b946020939093013593505050565b5f60e0828403128015611cc0575f5ffd5b509092915050565b61ffff81168114611c82575f5ffd5b5f5f5f5f5f5f5f60e0888a031215611ced575f5ffd5b873596506020880135611cff81611c75565b955060408801359450606088013593506080880135611d1d81611cc8565b925060a0880135915060c08801356001600160401b0381168114611d3f575f5ffd5b8091505092959891949750929550565b6001600160a01b0381168114611c82575f5ffd5b5f5f60408385031215611d74575f5ffd5b8235611ca181611d4f565b5f60208284031215611d8f575f5ffd5b81356117c781611d4f565b634e487b7160e01b5f52603260045260245ffd5b634e487b7160e01b5f52601160045260245ffd5b81810381811115611dd557611dd5611dae565b92915050565b8082028115828204841417611dd557611dd5611dae565b80820180821115611dd557611dd5611dae565b5f82611e1f57634e487b7160e01b5f52601260045260245ffd5b500490565b5f60208284031215611e34575f5ffd5b81356117c781611cc8565b5f8135611dd581611cc8565b63ffffffff81168114611c82575f5ffd5b5f8135611dd581611e4b565b5f8135611dd581611c75565b8135611e7f81611cc8565b81546020840135611e8f81611cc8565b63ffff00008160101b1661ffff841663ffffffff198416171784555050505f6040830135611ebc81611cc8565b825465ffff00000000191660209190911b65ffff000000001617825550611f0a611ee860608401611e3f565b825467ffff000000000000191660309190911b67ffff00000000000016178255565b611f3f611f1960808401611e3f565b825469ffff0000000000000000191660409190911b69ffff000000000000000016178255565b611f72611f4e60a08401611e5c565b82805463ffffffff60501b191660509290921b63ffffffff60501b16919091179055565b611b2d611f8160c08401611e68565b82805460ff60701b191691151560701b60ff60701b16919091179055565b5f60208284031215611faf575f5ffd5b81356117c781611e4b565b5f60208284031215611fca575f5ffd5b81356117c781611c75565b6001600160401b038181168382160190811115611dd557611dd5611dae565b6001600160401b038281168282160390811115611dd557611dd5611dae56fea26469706673582212206a2c068a97bc18c37484d8b8e805325f10c82fbbab27f9b6f4616559c0b6936e64736f6c63430008270033",
+  "bytecodeBytes": 8612,
+  "standardJsonInput": {
+    "language": "Solidity",
+    "sources": {
+      "KestrelTradingDesk.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\n/**\n * @title KestrelTradingDesk\n * @notice Autonomous risk-bounded AI trading desk with a built-in constant-product\n *         HSK / USDC.hsk AMM, cumulative TWAP oracle, on-chain confidence &\n *         position-cap enforcement, and automatic drawdown circuit breaker.\n */\ncontract KestrelTradingDesk {\n    uint256 public constant BPS_DENOMINATOR = 10_000;\n    uint256 public constant FEE_BPS = 30;\n    uint256 public constant BASE_UNIT = 1e18;\n    uint256 public constant DEFAULT_INITIAL_PRICE_E6 = 1_000_000; // 1.000000 USDC.hsk per HSK\n\n    struct RiskConfig {\n        uint16 maxSlippageBps;\n        uint16 maxPriceImpactBps;\n        uint16 minConfidenceBps;\n        uint16 maxDrawdownBps;\n        uint16 maxTradeShareBps;\n        uint32 cooldownSeconds;\n        bool active;\n    }\n\n    struct TradeRecord {\n        uint256 tradeId;\n        bytes32 strategyId;\n        bytes32 signalHash;\n        bool buyBase;\n        uint256 amountIn;\n        uint256 amountOut;\n        uint256 executionPriceE6;\n        uint256 spotPriceAfterE6;\n        uint256 impactBps;\n        uint16 confidenceBps;\n        uint64 timestamp;\n        address executor;\n    }\n\n    address public owner;\n    address public authorizedAgent;\n\n    uint256 public reserveBaseWei;\n    uint256 public reserveQuoteE6;\n    uint256 public agentBaseBalanceWei;\n    uint256 public agentQuoteBalanceE6;\n\n    uint256 public cumulativePrice;\n    uint64 public lastUpdateTimestamp;\n    uint64 public lastTradeTimestamp;\n\n    uint256 public peakPortfolioValueE6;\n    bool public circuitBreakerTripped;\n\n    RiskConfig public riskConfig;\n    TradeRecord[] public trades;\n\n    uint256 private _unlocked = 1;\n\n    error UnauthorizedOwner();\n    error UnauthorizedAgent();\n    error ZeroAddress();\n    error ZeroAmount();\n    error PoolNotInitialized();\n    error DeskInactive();\n    error InvalidRiskConfig();\n    error InsufficientBalance();\n    error TransferFailed();\n    error CircuitBreakerTripped();\n    error TradeExpired();\n    error ConfidenceBelowFloor(uint16 got, uint16 required);\n    error CooldownActive(uint64 nextAllowedAt);\n    error PositionCapExceeded(uint256 amountIn, uint256 maxAllowed);\n    error PriceImpactTooHigh(uint256 impactBps, uint16 maxImpactBps);\n    error SlippageExceeded(uint256 amountOut, uint256 minAmountOut);\n    error TradeNotFound();\n    error ReentrancyLocked();\n\n    event LiquidityDeposited(\n        address indexed sender,\n        uint256 baseAddedWei,\n        uint256 quoteAddedE6,\n        uint256 spotPriceE6\n    );\n    event TradingCapitalDeposited(\n        address indexed sender,\n        uint256 baseAddedWei,\n        uint256 totalAgentBaseWei\n    );\n    event CapitalWithdrawn(\n        address indexed recipient,\n        uint256 baseWithdrawnWei,\n        uint256 remainingAgentBaseWei\n    );\n    event AuthorizedAgentUpdated(address indexed previousAgent, address indexed newAgent);\n    event RiskConfigUpdated(\n        uint16 maxSlippageBps,\n        uint16 maxPriceImpactBps,\n        uint16 minConfidenceBps,\n        uint16 maxDrawdownBps,\n        uint16 maxTradeShareBps,\n        uint32 cooldownSeconds,\n        bool active\n    );\n    event TradeExecuted(\n        uint256 indexed tradeId,\n        bytes32 indexed strategyId,\n        bytes32 indexed signalHash,\n        bool buyBase,\n        uint256 amountIn,\n        uint256 amountOut,\n        uint256 executionPriceE6,\n        uint256 spotPriceAfterE6,\n        uint256 impactBps,\n        uint16 confidenceBps\n    );\n    event CircuitBreakerTriggered(\n        uint256 indexed tradeId,\n        uint256 portfolioValueE6,\n        uint256 peakPortfolioValueE6,\n        uint256 drawdownBps\n    );\n    event CircuitBreakerReset(address indexed owner, uint256 newPeakPortfolioValueE6);\n\n    modifier onlyOwner() {\n        if (msg.sender != owner) revert UnauthorizedOwner();\n        _;\n    }\n\n    modifier nonReentrant() {\n        if (_unlocked != 1) revert ReentrancyLocked();\n        _unlocked = 2;\n        _;\n        _unlocked = 1;\n    }\n\n    constructor(address _authorizedAgent) {\n        owner = msg.sender;\n        authorizedAgent = _authorizedAgent == address(0) ? msg.sender : _authorizedAgent;\n        riskConfig = RiskConfig({\n            maxSlippageBps: 300,\n            maxPriceImpactBps: 500,\n            minConfidenceBps: 7000,\n            maxDrawdownBps: 1000,\n            maxTradeShareBps: 2500,\n            cooldownSeconds: 0,\n            active: true\n        });\n        lastUpdateTimestamp = uint64(block.timestamp);\n        emit AuthorizedAgentUpdated(address(0), authorizedAgent);\n    }\n\n    function depositLiquidity() external payable onlyOwner nonReentrant {\n        if (msg.value == 0) revert ZeroAmount();\n        _updateTwap();\n\n        uint256 quoteAdded;\n        if (reserveBaseWei == 0) {\n            quoteAdded = (msg.value * DEFAULT_INITIAL_PRICE_E6) / BASE_UNIT;\n            if (quoteAdded == 0) revert ZeroAmount();\n            reserveBaseWei = msg.value;\n            reserveQuoteE6 = quoteAdded;\n        } else {\n            quoteAdded = (msg.value * reserveQuoteE6) / reserveBaseWei;\n            if (quoteAdded == 0) revert ZeroAmount();\n            reserveBaseWei += msg.value;\n            reserveQuoteE6 += quoteAdded;\n        }\n\n        emit LiquidityDeposited(msg.sender, msg.value, quoteAdded, spotPriceE6());\n    }\n\n    function depositTradingCapital() external payable onlyOwner nonReentrant {\n        if (msg.value == 0) revert ZeroAmount();\n        agentBaseBalanceWei += msg.value;\n\n        uint256 currentVal = portfolioValueE6();\n        if (currentVal > peakPortfolioValueE6) {\n            peakPortfolioValueE6 = currentVal;\n        }\n\n        emit TradingCapitalDeposited(msg.sender, msg.value, agentBaseBalanceWei);\n    }\n\n    function setAuthorizedAgent(address newAgent) external onlyOwner {\n        if (newAgent == address(0)) revert ZeroAddress();\n        address previous = authorizedAgent;\n        authorizedAgent = newAgent;\n        emit AuthorizedAgentUpdated(previous, newAgent);\n    }\n\n    function setRiskConfig(RiskConfig calldata newConfig) external onlyOwner {\n        if (\n            newConfig.maxSlippageBps > BPS_DENOMINATOR ||\n            newConfig.maxPriceImpactBps > BPS_DENOMINATOR ||\n            newConfig.minConfidenceBps > BPS_DENOMINATOR ||\n            newConfig.maxDrawdownBps > BPS_DENOMINATOR ||\n            newConfig.maxTradeShareBps == 0 ||\n            newConfig.maxTradeShareBps > BPS_DENOMINATOR\n        ) {\n            revert InvalidRiskConfig();\n        }\n\n        riskConfig = newConfig;\n        emit RiskConfigUpdated(\n            newConfig.maxSlippageBps,\n            newConfig.maxPriceImpactBps,\n            newConfig.minConfidenceBps,\n            newConfig.maxDrawdownBps,\n            newConfig.maxTradeShareBps,\n            newConfig.cooldownSeconds,\n            newConfig.active\n        );\n    }\n\n    function withdrawCapital(address payable recipient, uint256 baseAmountWei)\n        external\n        onlyOwner\n        nonReentrant\n    {\n        if (recipient == address(0)) revert ZeroAddress();\n        if (baseAmountWei == 0) revert ZeroAmount();\n        if (baseAmountWei > agentBaseBalanceWei) revert InsufficientBalance();\n\n        agentBaseBalanceWei -= baseAmountWei;\n        peakPortfolioValueE6 = portfolioValueE6();\n\n        (bool ok, ) = recipient.call{value: baseAmountWei}(\"\");\n        if (!ok) revert TransferFailed();\n\n        emit CapitalWithdrawn(recipient, baseAmountWei, agentBaseBalanceWei);\n    }\n\n    function resetCircuitBreaker() external onlyOwner {\n        circuitBreakerTripped = false;\n        peakPortfolioValueE6 = portfolioValueE6();\n        emit CircuitBreakerReset(msg.sender, peakPortfolioValueE6);\n    }\n\n    function spotPriceE6() public view returns (uint256) {\n        if (reserveBaseWei == 0) return 0;\n        return (reserveQuoteE6 * BASE_UNIT) / reserveBaseWei;\n    }\n\n    function portfolioValueE6() public view returns (uint256) {\n        return ((agentBaseBalanceWei * spotPriceE6()) / BASE_UNIT) + agentQuoteBalanceE6;\n    }\n\n    function quoteSwap(bool buyBase, uint256 amountIn)\n        public\n        view\n        returns (uint256 amountOut, uint256 impactBps, uint256 postSpotPriceE6)\n    {\n        if (amountIn == 0 || reserveBaseWei == 0 || reserveQuoteE6 == 0) {\n            return (0, 0, spotPriceE6());\n        }\n\n        uint256 amountInWithFee = amountIn * (BPS_DENOMINATOR - FEE_BPS);\n\n        if (buyBase) {\n            amountOut = (amountInWithFee * reserveBaseWei) /\n                (reserveQuoteE6 * BPS_DENOMINATOR + amountInWithFee);\n            impactBps = (amountIn * BPS_DENOMINATOR) / (reserveQuoteE6 + amountIn);\n            uint256 newQuote = reserveQuoteE6 + amountIn;\n            uint256 newBase = reserveBaseWei - amountOut;\n            postSpotPriceE6 = newBase > 0 ? (newQuote * BASE_UNIT) / newBase : 0;\n        } else {\n            amountOut = (amountInWithFee * reserveQuoteE6) /\n                (reserveBaseWei * BPS_DENOMINATOR + amountInWithFee);\n            impactBps = (amountIn * BPS_DENOMINATOR) / (reserveBaseWei + amountIn);\n            uint256 newBase = reserveBaseWei + amountIn;\n            uint256 newQuote = reserveQuoteE6 - amountOut;\n            postSpotPriceE6 = (newQuote * BASE_UNIT) / newBase;\n        }\n    }\n\n    function executeAgentTrade(\n        bytes32 strategyId,\n        bool buyBase,\n        uint256 amountIn,\n        uint256 minAmountOut,\n        uint16 confidenceBps,\n        bytes32 signalHash,\n        uint64 deadline\n    ) external nonReentrant returns (uint256 tradeId, uint256 amountOut) {\n        _validateTradePreconditions(buyBase, amountIn, confidenceBps, deadline);\n        _updateTwap();\n\n        uint256 impactBps;\n        uint256 postSpotPriceE6;\n        (amountOut, impactBps, postSpotPriceE6) = quoteSwap(buyBase, amountIn);\n\n        if (impactBps > riskConfig.maxPriceImpactBps) {\n            revert PriceImpactTooHigh(impactBps, riskConfig.maxPriceImpactBps);\n        }\n\n        _enforceSlippage(buyBase, amountIn, amountOut, minAmountOut);\n\n        TradeRecord memory rec;\n        rec.tradeId = trades.length;\n        rec.strategyId = strategyId;\n        rec.signalHash = signalHash;\n        rec.buyBase = buyBase;\n        rec.amountIn = amountIn;\n        rec.amountOut = amountOut;\n        rec.executionPriceE6 = _applySwapBalances(buyBase, amountIn, amountOut);\n        rec.spotPriceAfterE6 = postSpotPriceE6;\n        rec.impactBps = impactBps;\n        rec.confidenceBps = confidenceBps;\n        rec.timestamp = uint64(block.timestamp);\n        rec.executor = msg.sender;\n\n        lastTradeTimestamp = rec.timestamp;\n        tradeId = rec.tradeId;\n        _recordTrade(rec);\n\n        _checkDrawdown(tradeId);\n    }\n\n    function _recordTrade(TradeRecord memory rec) internal {\n        trades.push(rec);\n\n        emit TradeExecuted(\n            rec.tradeId,\n            rec.strategyId,\n            rec.signalHash,\n            rec.buyBase,\n            rec.amountIn,\n            rec.amountOut,\n            rec.executionPriceE6,\n            rec.spotPriceAfterE6,\n            rec.impactBps,\n            rec.confidenceBps\n        );\n    }\n\n    function _validateTradePreconditions(\n        bool buyBase,\n        uint256 amountIn,\n        uint16 confidenceBps,\n        uint64 deadline\n    ) internal view {\n        if (msg.sender != authorizedAgent && msg.sender != owner) revert UnauthorizedAgent();\n        if (circuitBreakerTripped) revert CircuitBreakerTripped();\n        if (!riskConfig.active) revert DeskInactive();\n        if (reserveBaseWei == 0 || reserveQuoteE6 == 0) revert PoolNotInitialized();\n        if (block.timestamp > deadline) revert TradeExpired();\n        if (amountIn == 0) revert ZeroAmount();\n\n        if (confidenceBps < riskConfig.minConfidenceBps) {\n            revert ConfidenceBelowFloor(confidenceBps, riskConfig.minConfidenceBps);\n        }\n\n        if (riskConfig.cooldownSeconds > 0 && lastTradeTimestamp != 0) {\n            uint64 nextAllowedAt = lastTradeTimestamp + uint64(riskConfig.cooldownSeconds);\n            if (block.timestamp < nextAllowedAt) {\n                revert CooldownActive(nextAllowedAt);\n            }\n        }\n\n        uint256 availableBalance = buyBase ? agentQuoteBalanceE6 : agentBaseBalanceWei;\n        uint256 maxAllowed = (availableBalance * riskConfig.maxTradeShareBps) / BPS_DENOMINATOR;\n        if (amountIn > maxAllowed) {\n            revert PositionCapExceeded(amountIn, maxAllowed);\n        }\n    }\n\n    function _enforceSlippage(\n        bool buyBase,\n        uint256 amountIn,\n        uint256 amountOut,\n        uint256 minAmountOut\n    ) internal view {\n        uint256 spotOut = buyBase\n            ? (amountIn * reserveBaseWei) / reserveQuoteE6\n            : (amountIn * reserveQuoteE6) / reserveBaseWei;\n        uint256 minAllowedBySlippage = (spotOut * (BPS_DENOMINATOR - riskConfig.maxSlippageBps)) /\n            BPS_DENOMINATOR;\n        uint256 effectiveMinOut = minAmountOut > minAllowedBySlippage\n            ? minAmountOut\n            : minAllowedBySlippage;\n\n        if (amountOut == 0 || amountOut < effectiveMinOut) {\n            revert SlippageExceeded(amountOut, effectiveMinOut);\n        }\n    }\n\n    function _applySwapBalances(\n        bool buyBase,\n        uint256 amountIn,\n        uint256 amountOut\n    ) internal returns (uint256 executionPriceE6) {\n        if (buyBase) {\n            reserveQuoteE6 += amountIn;\n            reserveBaseWei -= amountOut;\n            agentQuoteBalanceE6 -= amountIn;\n            agentBaseBalanceWei += amountOut;\n            return (amountIn * BASE_UNIT) / amountOut;\n        } else {\n            reserveBaseWei += amountIn;\n            reserveQuoteE6 -= amountOut;\n            agentBaseBalanceWei -= amountIn;\n            agentQuoteBalanceE6 += amountOut;\n            return (amountOut * BASE_UNIT) / amountIn;\n        }\n    }\n\n    function _checkDrawdown(uint256 tradeId) internal {\n        uint256 currentVal = portfolioValueE6();\n        if (currentVal > peakPortfolioValueE6) {\n            peakPortfolioValueE6 = currentVal;\n        } else if (peakPortfolioValueE6 > 0) {\n            uint256 drawdownBps = ((peakPortfolioValueE6 - currentVal) * BPS_DENOMINATOR) /\n                peakPortfolioValueE6;\n            if (drawdownBps >= riskConfig.maxDrawdownBps) {\n                circuitBreakerTripped = true;\n                emit CircuitBreakerTriggered(tradeId, currentVal, peakPortfolioValueE6, drawdownBps);\n            }\n        }\n    }\n\n    function totalTrades() external view returns (uint256) {\n        return trades.length;\n    }\n\n    function getTrade(uint256 tradeId) external view returns (TradeRecord memory) {\n        if (tradeId >= trades.length) revert TradeNotFound();\n        return trades[tradeId];\n    }\n\n    function getVaultMetrics()\n        external\n        view\n        returns (\n            uint256 _reserveBaseWei,\n            uint256 _reserveQuoteE6,\n            uint256 _agentBaseBalanceWei,\n            uint256 _agentQuoteBalanceE6,\n            uint256 _spotPriceE6,\n            uint256 _portfolioValueE6,\n            uint256 _peakPortfolioValueE6,\n            uint256 _cumulativePrice,\n            uint256 _totalTrades,\n            bool _circuitBreakerTripped\n        )\n    {\n        return (\n            reserveBaseWei,\n            reserveQuoteE6,\n            agentBaseBalanceWei,\n            agentQuoteBalanceE6,\n            spotPriceE6(),\n            portfolioValueE6(),\n            peakPortfolioValueE6,\n            cumulativePrice,\n            trades.length,\n            circuitBreakerTripped\n        );\n    }\n\n    function _updateTwap() internal {\n        uint64 nowTs = uint64(block.timestamp);\n        if (lastUpdateTimestamp != 0 && nowTs > lastUpdateTimestamp && reserveBaseWei > 0) {\n            uint256 elapsed = uint256(nowTs - lastUpdateTimestamp);\n            cumulativePrice += spotPriceE6() * elapsed;\n        }\n        lastUpdateTimestamp = nowTs;\n    }\n}\n"
+      }
+    },
+    "settings": {
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "*": [
+            "abi",
+            "evm.bytecode.object",
+            "evm.deployedBytecode.object",
+            "metadata"
+          ]
+        }
+      }
+    }
+  }
+}
