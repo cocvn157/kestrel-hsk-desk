@@ -53,10 +53,10 @@ Built for **HSK Chain Horizon Hackathon · Seoul (Track 1: AI Agent Trading)**.
 
 1. Open the live `unslop` trading terminal: https://cocvn157.github.io/kestrel-hsk-desk/ (**no wallet connection required**).
 2. In the top bar and 4-metric strip, confirm the live RPC dot (`HSK Testnet 133 · Block #...`), AMM spot price (`$0.941178`), `3` settled on-chain trades, and `Armed` circuit breaker status (`1000 bps` drawdown ceiling).
-3. Scrub or press **Play** on the **Equity curve and signal timeline**, toggle strategies (**All Agents**, **Momentum EMA**, **Mean-Reversion**, **TWAP Arb**), and inspect how the risk gate blocks low-confidence or over-impact ticks in the **Decision ledger**.
+3. Scrub or press **Step play** on **Portfolio equity and pool signals**, toggle strategies (**All agents**, **Momentum EMA**, **Mean-reversion**, **TWAP arb**), and inspect how the risk gate blocks low-confidence or over-impact ticks in the **Agent decision and risk gate ledger**.
 4. Review **Strategy performance by model** and **Adversarial risk stress tests** (`6/6 passed` against exact Solidity risk gate logic: `SlippageExceeded`, `PriceImpactTooHigh`, `ConfidenceBelowFloor`, `CooldownActive`, `CircuitBreakerTripped`, `UnauthorizedAgent`).
 5. Scroll to **Live on-chain verifier and circuit-breaker prover**:
-   - Inspect the Blockscout-verified contract proof (`8,179` bytes, SHA-256 `3c024157537538...`), active `RiskConfig` bounds, and all 3 decoded on-chain trades (`MOMENTUM_EMA`, `MEAN_REVERSION_ZSCORE`, `ARB_TWAP_SPREAD`) with Blockscout tx links.
+   - Inspect the Blockscout-verified contract proof (`8,265` bytes, SHA-256 `3c024157537538...`), active `RiskConfig` bounds, and all 3 decoded on-chain trades (`MOMENTUM_EMA`, `MEAN_REVERSION_ZSCORE`, `ARB_TWAP_SPREAD`) with Blockscout tx links.
    - Click all **4 live zero-gas `eth_call` revert provers**:
      1. **Prove SlippageExceeded** → `revert SlippageExceeded(46, 999999)`
      2. **Prove PriceImpactTooHigh** → `revert PriceImpactTooHigh(720, 500)` (uses `eth_call` slot-4 `agentBaseBalanceWei` state override so `PositionCapExceeded` passes and the EVM reaches `quoteSwap` impact check)
